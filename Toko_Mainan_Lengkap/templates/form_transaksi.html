@@ -1,0 +1,54 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Tambah Transaksi{% endblock %}
+
+{% block content %}
+
+<h1>Tambah Transaksi</h1>
+
+<form class="form-card" method="POST">
+
+    <label for="pelanggan_id">Pelanggan (Opsional)</label>
+    <select id="pelanggan_id" name="pelanggan_id">
+        <option value="">Pilih pelanggan</option>
+
+        {% for p in pelanggan %}
+        <option value="{{ p.id }}">
+            {{ p.nama }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+    <label for="mainan_id">Mainan</label>
+    <select id="mainan_id" name="mainan_id" required>
+
+        {% for m in mainan %}
+        <option value="{{ m.id }}">
+            {{ m.nama }} — Stok {{ m.stok }} — Rp {{ "{:,.0f}".format(m.harga) }}
+        </option>
+        {% endfor %}
+
+    </select>
+
+    <label for="jumlah">Jumlah</label>
+    <input
+        type="number"
+        id="jumlah"
+        name="jumlah"
+        min="1"
+        value="1"
+        placeholder="Masukkan jumlah pembelian"
+        required
+    >
+
+    <button type="submit">Simpan Transaksi</button>
+
+    <a class="btn secondary" href="{{ url_for('data_transaksi') }}">
+        Batal
+    </a>
+
+</form>
+
+{% endblock %}

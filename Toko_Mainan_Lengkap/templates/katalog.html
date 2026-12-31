@@ -1,0 +1,53 @@
+```html
+{% extends 'base.html' %}
+{% block title %}Katalog Mainan{% endblock %}
+
+{% block content %}
+<h1>Katalog Mainan</h1>
+<p>Pilih mainan yang ingin dibeli.</p>
+
+<div class="product-grid">
+{% for item in data %}
+<div class="product">
+
+    {% if item.nama == 'Boneka Olivia Rodrigo' %}
+        <img src="{{ url_for('static', filename='images/olivia_radrigo.jpg') }}" width="120">
+
+    {% elif item.nama == 'Boneka Hinata' %}
+        <img src="{{ url_for('static', filename='images/hinata_hiu.jpg') }}" width="120">
+
+    {% elif item.nama == 'Boneka Asa Enami' %}
+        <img src="{{ url_for('static', filename='images/asa_enami.jpg') }}" width="120">
+
+    {% elif item.nama == 'Boneka Ada Wong' %}
+        <img src="{{ url_for('static', filename='images/ada_wong.jpg') }}" width="120">
+    {% endif %}
+        
+
+    <h3>{{ item.nama }}</h3>
+    <p>{{ item.kategori }}</p>
+
+    <strong>Rp {{ "{:,.0f}".format(item.harga) }}</strong>
+
+    <p>Stok: {{ item.stok }}</p>
+
+    {% if item.stok > 0 %}
+    <form method="POST" action="{{ url_for('beli', id=item.id) }}">
+        <label>Jumlah</label>
+        <input type="number" name="jumlah"
+               value="1" min="1"
+               max="{{ item.stok }}" required>
+
+        <button type="submit">Beli</button>
+    </form>
+    {% else %}
+        <span class="out-stock">Stok habis</span>
+    {% endif %}
+
+</div>
+{% else %}
+    <p>Belum ada mainan yang tersedia.</p>
+{% endfor %}
+</div>
+{% endblock %}
+```

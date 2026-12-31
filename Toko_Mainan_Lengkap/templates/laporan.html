@@ -1,0 +1,49 @@
+ 
+{% extends 'base.html' %}
+
+{% block title %}Laporan Penjualan{% endblock %}
+
+{% block content %}
+
+<h1>Laporan Penjualan</h1>
+
+<div class="stat">
+    <h3>Total Penjualan</h3>
+    <strong>Rp {{ "{:,.0f}".format(total) }}</strong>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Pembeli</th>
+            <th>Mainan</th>
+            <th>Jumlah</th>
+            <th>Total</th>
+            <th>Tanggal</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in data %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ item.pembeli or '-' }}</td>
+            <td>{{ item.nama_mainan or '-' }}</td>
+            <td>{{ item.jumlah }}</td>
+            <td>Rp {{ "{:,.0f}".format(item.total) }}</td>
+            <td>{{ item.tanggal }}</td>
+        </tr>
+
+        {% else %}
+        <tr>
+            <td colspan="6">
+                Belum ada laporan penjualan.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+

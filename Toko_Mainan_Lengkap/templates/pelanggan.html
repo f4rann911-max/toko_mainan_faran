@@ -1,0 +1,56 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Data Pelanggan{% endblock %}
+
+{% block content %}
+
+<h1>Data Pelanggan</h1>
+
+<p>Daftar seluruh pelanggan yang terdaftar di Toko Mainan.</p>
+
+<a class="btn" href="{{ url_for('tambah_pelanggan') }}">
+    + Tambah Pelanggan
+</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Alamat</th>
+            <th>No. HP</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in data %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ item.nama }}</td>
+            <td>{{ item.alamat or '-' }}</td>
+            <td>{{ item.no_hp or '-' }}</td>
+
+            <td>
+                <a
+                    href="{{ url_for('hapus_pelanggan', id=item.id) }}"
+                    onclick="return confirm('Apakah Anda yakin ingin menghapus pelanggan ini?')"
+                >
+                    Hapus
+                </a>
+            </td>
+        </tr>
+
+        {% else %}
+        <tr>
+            <td colspan="5">
+                Belum ada data pelanggan.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+

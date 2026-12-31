@@ -1,0 +1,63 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Data Mainan{% endblock %}
+
+{% block content %}
+
+<h1>Data Mainan</h1>
+
+<p>Daftar seluruh produk mainan yang tersedia di toko.</p>
+
+<a class="btn" href="{{ url_for('tambah_mainan') }}">
+    + Tambah Mainan
+</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Nama Mainan</th>
+            <th>Kategori</th>
+            <th>Harga</th>
+            <th>Stok</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in data %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ item.nama }}</td>
+            <td>{{ item.kategori }}</td>
+            <td>Rp {{ "{:,.0f}".format(item.harga) }}</td>
+            <td>{{ item.stok }}</td>
+
+            <td>
+                <a href="{{ url_for('edit_mainan', id=item.id) }}">
+                    Edit
+                </a>
+
+                |
+
+                <a
+                    href="{{ url_for('hapus_mainan', id=item.id) }}"
+                    onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')"
+                >
+                    Hapus
+                </a>
+            </td>
+        </tr>
+
+        {% else %}
+        <tr>
+            <td colspan="6">
+                Belum ada data mainan.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

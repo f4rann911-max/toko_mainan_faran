@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Toko Mainan{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if session.get('user') %}
+<div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}"
+            alt="Logo Toko Mainan">
+        <h2>Toko Mainan</h2>
+    </div>
+        {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('data_mainan') }}">Data Mainan</a>
+            <a href="{{ url_for('data_pelanggan') }}">Data Pelanggan</a>
+            <a href="{{ url_for('data_transaksi') }}">Transaksi</a>
+            <a href="{{ url_for('laporan') }}">Laporan</a>
+        {% else %}
+            <a href="{{ url_for('katalog') }}">Katalog Mainan</a>
+        {% endif %}
+        <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+    </aside>
+    <main class="main">
+        <header class="topbar">Sistem Informasi Toko Mainan <span>{{ session.get('role')|capitalize }}: {{ session.get('user') }}</span></header>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+{% else %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+    {% block auth %}{% endblock %}
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Daftar User{% endblock %}
+
+{% block auth %}
+<div class="auth-wrap">
+    <form class="auth-card" method="POST">
+
+        <h1>Daftar User</h1>
+        <p>Silakan buat akun baru untuk mengakses Toko Mainan.</p>
+
+        <label for="username">Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Masukkan username"
+            required
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Masukkan password"
+            required
+        >
+
+        <button type="submit">Buat Akun</button>
+
+        <p>
+            Sudah punya akun?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+
+    </form>
+</div>
+{% endblock %}
+

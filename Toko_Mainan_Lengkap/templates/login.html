@@ -1,0 +1,53 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login - Toko Mainan{% endblock %}
+
+{% block auth %}
+
+<div class="auth-wrap">
+    <form class="auth-card" method="POST">
+
+            <div class="login-logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                alt="Logo Toko Mainan">
+            <h1>Toko Mainan Faran</h1>
+        </div>
+        <h2>Login</h2>
+
+        <p>Silakan masuk untuk mengakses sistem Toko Mainan.</p>
+
+        <label for="username">Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Masukkan username"
+            required
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Masukkan password"
+            required
+        >
+
+        <button type="submit">Masuk</button>
+
+        <p>
+            Belum punya akun?
+            <a href="{{ url_for('daftar') }}">Daftar sebagai User</a>
+        </p>
+
+        <small>
+            Akun Admin: admin / admin123
+        </small>
+
+    </form>
+</div>
+
+{% endblock %}
+

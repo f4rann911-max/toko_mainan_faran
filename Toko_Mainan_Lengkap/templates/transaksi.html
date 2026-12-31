@@ -1,0 +1,49 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Data Transaksi{% endblock %}
+
+{% block content %}
+
+<h1>Data Transaksi</h1>
+
+<p>Daftar seluruh transaksi penjualan Toko Mainan.</p>
+
+<a class="btn" href="{{ url_for('tambah_transaksi') }}">
+    + Tambah Transaksi Admin
+</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Pembeli</th>
+            <th>Mainan</th>
+            <th>Jumlah</th>
+            <th>Total</th>
+            <th>Tanggal</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in data %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ item.pembeli or '-' }}</td>
+            <td>{{ item.nama_mainan or '-' }}</td>
+            <td>{{ item.jumlah }}</td>
+            <td>Rp {{ "{:,.0f}".format(item.total) }}</td>
+            <td>{{ item.tanggal }}</td>
+        </tr>
+
+        {% else %}
+        <tr>
+            <td colspan="6">
+                Belum ada transaksi.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

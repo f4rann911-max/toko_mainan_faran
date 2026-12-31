@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Tambah Pelanggan{% endblock %}
+
+{% block content %}
+
+<h1>Tambah Pelanggan</h1>
+
+<form class="form-card" method="POST">
+
+  
+    
+    abel for="nama">Nama Pelanggan</label>
+    <input
+        type="text"
+        id="nama"
+        name="nama"
+        placeholder="Masukkan nama pelanggan"
+        required
+    >
+
+    <label for="alamat">Alamat</label>
+    <textarea
+        id="alamat"
+        name="alamat"
+        placeholder="Masukkan alamat pelanggan"
+        rows="4"
+    ></textarea>
+
+    <label for="no_hp">Nomor HP</label>
+    <input
+        type="tel"
+        id="no_hp"
+        name="no_hp"
+        placeholder="Masukkan nomor HP"
+    >
+
+    <button type="submit">Simpan</button>
+
+    <a class="btn secondary" href="{{ url_for('data_pelanggan') }}">
+        Batal
+    </a>
+
+</form>
+
+{% endblock %}
+
